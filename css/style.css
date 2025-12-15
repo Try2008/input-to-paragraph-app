@@ -35,3 +35,10 @@ body {
   padding: 12px;
   min-height: 80px;
 }
+
+.paragraphs-box p {
+  margin: 0 0 10px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
