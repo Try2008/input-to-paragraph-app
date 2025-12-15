@@ -1,30 +1,49 @@
-// שליפת אלמנטים מה-DOM
 const input = document.getElementById("textInput");
-const button = document.getElementById("addBtn");
+const addBtn = document.getElementById("addBtn");
+const clearBtn = document.getElementById("clearBtn");
 const paragraphsContainer = document.getElementById("paragraphs");
+const msg = document.getElementById("msg");
 
-// פונקציה אחת שמטפלת בהוספה (כדי לא לשכפל קוד)
+function setMessage(text) {
+  msg.textContent = text;
+}
+
 function addParagraph() {
-  const text = input.value.trim(); // trim מוריד רווחים מההתחלה ומהסוף
+  const text = input.value.trim();
 
   if (text === "") {
+    setMessage("כתוב משהו לפני שמוסיפים 🙂");
+    input.focus();
     return;
   }
 
+  setMessage("");
+
   const p = document.createElement("p");
   p.textContent = text;
+
+  // לחיצה על הפסקה תמחק אותה
+  p.addEventListener("click", function () {
+    p.remove();
+  });
+
   paragraphsContainer.appendChild(p);
 
   input.value = "";
   input.focus();
 }
 
-// לחיצה על הכפתור
-button.addEventListener("click", addParagraph);
+addBtn.addEventListener("click", addParagraph);
 
-// לחיצה על Enter בתוך האינפוט
 input.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     addParagraph();
   }
+});
+
+clearBtn.addEventListener("click", function () {
+  paragraphsContainer.innerHTML = "";
+  setMessage("");
+  input.value = "";
+  input.focus();
 });
